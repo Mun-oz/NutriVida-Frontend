@@ -114,22 +114,22 @@ export default function Registro() {
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-group mb-3">
             <label htmlFor="run">RUN (Sin puntos ni guion):</label>
-            <input id="run" type="text" name="run" className="form-control" value={formData.run} onChange={handleChange} maxLength="9" required />
+            <input id="run" autoComplete="off" type="text" name="run" className="form-control" value={formData.run} onChange={handleChange} maxLength="9" required />
           </div>
           
           <div className="form-group mb-3">
             <label htmlFor="nombre">Nombre Completo:</label>
-            <input id="nombre" type="text" name="nombre" className="form-control" value={formData.nombre} onChange={handleChange} required />
+            <input id="nombre" autoComplete="name" type="text" name="nombre" className="form-control" value={formData.nombre} onChange={handleChange} required />
           </div>
 
           <div className="form-group mb-3">
             <label htmlFor="emailRegistro">Correo Electrónico:</label>
-            <input id="emailRegistro" type="email" name="email" className="form-control" value={formData.email} onChange={handleChange} required />
+            <input id="emailRegistro" autoComplete="email" type="email" name="email" className="form-control" value={formData.email} onChange={handleChange} required />
           </div>
 
           <div className="form-group mb-3">
             <label htmlFor="region">Región:</label>
-            <select id="region" name="region" className="form-select" value={formData.region} onChange={handleChange} required>
+            <select id="region" autoComplete="address-level1" name="region" className="form-select" value={formData.region} onChange={handleChange} required>
               <option value="">Seleccione una región</option>
               {datosRegiones.map(r => (
                 <option key={r.region} value={r.region}>{r.region}</option>
@@ -139,7 +139,7 @@ export default function Registro() {
 
           <div className="form-group mb-3">
             <label htmlFor="comuna">Comuna:</label>
-            <select id="comuna" name="comuna" className="form-select" value={formData.comuna} onChange={handleChange} disabled={!formData.region} required>
+            <select id="comuna" autoComplete="address-level2" name="comuna" className="form-select" value={formData.comuna} onChange={handleChange} disabled={!formData.region} required>
               <option value="">Seleccione una comuna</option>
               {comunasDisponibles.map(c => (
                 <option key={c} value={c}>{c}</option>
@@ -149,17 +149,17 @@ export default function Registro() {
 
           <div className="form-group mb-3"> 
             <label htmlFor="direccion">Dirección:</label> 
-            <input id="direccion" type="text" name="direccion" className="form-control" value={formData.direccion} onChange={handleChange} placeholder="Ej: Av. Libertador 1234" required /> 
+            <input id="direccion" autoComplete="street-address" type="text" name="direccion" className="form-control" value={formData.direccion} onChange={handleChange} placeholder="Ej: Av. Libertador 1234" required /> 
           </div>
 
           <div className="form-group mb-3">
             <label htmlFor="passwordRegistro">Contraseña:</label>
-            <input id="passwordRegistro" type="password" name="password" className="form-control" value={formData.password} onChange={handleChange} required />
+            <input id="passwordRegistro" autoComplete="new-password" type="password" name="password" className="form-control" value={formData.password} onChange={handleChange} required />
           </div>
 
           <div className="form-group mb-4">
             <label htmlFor="confirmPassword">Confirmar Contraseña:</label>
-            <input id="confirmPassword" type="password" name="confirmPassword" className="form-control" value={formData.confirmPassword} onChange={handleChange} required />
+            <input id="confirmPassword" autoComplete="new-password" type="password" name="confirmPassword" className="form-control" value={formData.confirmPassword} onChange={handleChange} required />
           </div>
 
           <button

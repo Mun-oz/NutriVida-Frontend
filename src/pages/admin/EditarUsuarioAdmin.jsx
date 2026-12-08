@@ -143,9 +143,11 @@ export default function EditarUsuarioAdmin() {
           <form onSubmit={handleSubmit}>
             <div className="row g-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold small mb-1">Nombre Completo *</label>
+                <label htmlFor="editarUsuarioNombre" className="form-label fw-bold small mb-1">Nombre Completo *</label>
                 <input
                   type="text"
+                  id="editarUsuarioNombre"
+                  autoComplete="name"
                   name="nombre"
                   className="form-control form-control-sm"
                   maxLength={150}
@@ -156,9 +158,11 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label fw-bold small mb-1">Correo Electrónico *</label>
+                <label htmlFor="editarUsuarioEmail" className="form-label fw-bold small mb-1">Correo Electrónico *</label>
                 <input
                   type="email"
+                  id="editarUsuarioEmail"
+                  autoComplete="email"
                   name="email"
                   className="form-control form-control-sm"
                   required
@@ -168,11 +172,13 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">
+                <label htmlFor="editarUsuarioPassword" className="form-label fw-bold small mb-1">
                   Nueva Contraseña (opcional)
                 </label>
                 <input
                   type="password"
+                  id="editarUsuarioPassword"
+                  autoComplete="new-password"
                   name="password"
                   className="form-control form-control-sm"
                   placeholder="Dejar vacío para mantener"
@@ -183,8 +189,9 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Rol *</label>
+                <label htmlFor="editarUsuarioRol" className="form-label fw-bold small mb-1">Rol *</label>
                 <select
+                  id="editarUsuarioRol"
                   name="rol"
                   className="form-select form-select-sm"
                   required
@@ -198,9 +205,11 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">RUN</label>
+                <label htmlFor="editarUsuarioRun" className="form-label fw-bold small mb-1">RUN</label>
                 <input
                   type="text"
+                  id="editarUsuarioRun"
+                  autoComplete="off"
                   name="run"
                   className="form-control form-control-sm"
                   maxLength={15}
@@ -210,9 +219,11 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Región</label>
+                <label htmlFor="editarUsuarioRegion" className="form-label fw-bold small mb-1">Región</label>
                 <input
                   type="text"
+                  id="editarUsuarioRegion"
+                  autoComplete="address-level1"
                   name="region"
                   className="form-control form-control-sm"
                   maxLength={100}
@@ -222,9 +233,11 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Comuna</label>
+                <label htmlFor="editarUsuarioComuna" className="form-label fw-bold small mb-1">Comuna</label>
                 <input
                   type="text"
+                  id="editarUsuarioComuna"
+                  autoComplete="address-level2"
                   name="comuna"
                   className="form-control form-control-sm"
                   maxLength={100}
@@ -234,9 +247,11 @@ export default function EditarUsuarioAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Dirección</label>
+                <label htmlFor="editarUsuarioDireccion" className="form-label fw-bold small mb-1">Dirección</label>
                 <input
                   type="text"
+                  id="editarUsuarioDireccion"
+                  autoComplete="street-address"
                   name="direccion"
                   className="form-control form-control-sm"
                   maxLength={200}

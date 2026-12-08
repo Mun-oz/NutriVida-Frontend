@@ -24,9 +24,13 @@ export default function Footer() {
 
           {/* Columna Derecha: Enlaces Legales, pegados a la derecha */}
           <div className="col-md-4 d-flex justify-content-center justify-content-md-end align-items-center">
-            <a href="#" className="text-white-50 text-decoration-none mx-2 small">Términos</a>
+            <a href="#/contacto" className="text-white-50 text-decoration-none mx-2 small">
+              Contacto
+            </a>
             <span className="text-white-50">|</span>
-            <a href="#" className="text-white-50 text-decoration-none mx-2 small">Privacidad</a>
+            <a href="#/nosotros" className="text-white-50 text-decoration-none mx-2 small">
+              Nosotros
+            </a>
           </div>
 
         </div>
