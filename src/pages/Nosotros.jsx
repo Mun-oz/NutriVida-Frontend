@@ -26,6 +26,31 @@ export default function Nosotros() {
           </div>
         </section>
 
+        <section className="about-video" aria-labelledby="videoNutriVidaTitulo">
+          <h3 id="videoNutriVidaTitulo">
+            Conoce nuestra plataforma
+          </h3>
+
+          <p>
+            Una breve presentación visual de NutriVida y sus servicios.
+          </p>
+
+          <div className="about-video-frame">
+            <video
+              controls
+              preload="metadata"
+              playsInline
+              poster={`${import.meta.env.BASE_URL}assets/img/clinNutri.jpg`}
+            >
+              <source
+                src={`${import.meta.env.BASE_URL}videos/nutrivida-presentacion.mp4`}
+                type="video/mp4"
+              />
+              Tu navegador no admite video HTML5.
+            </video>
+          </div>
+        </section>
+
         <section className="about-values">
           <h3>Nuestros Valores</h3>
           <div className="values-grid">
