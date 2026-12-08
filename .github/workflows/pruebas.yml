@@ -2,9 +2,10 @@ name: Pruebas y GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**', 'feature/**']
   pull_request:
-  workflow_dispatch: 
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,47 +13,86 @@ permissions:
   id-token: write
 
 jobs:
-  pruebas:
-    name: Pruebas E2E NutriVida
+  unitarias:
+    name: Vitest, cobertura y build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      # - name: Pruebas unitarias y de componentes (Vitest)
-      #   run: npm run test:run
-      - name: Instalar navegador de Playwright
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Ejecutar pruebas y comprobar cobertura >= 80%
+        run: npm run test:coverage
+      - name: Verificar compilacion del frontend
+        run: npm run build
+      - name: Guardar informe de cobertura
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-vitest
+          path: coverage/
+          retention-days: 14
+
+  e2e:
+    name: Playwright en Chromium
+    needs: unitarias
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar Chromium
         run: npx playwright install --with-deps chromium
-      - name: Pruebas end-to-end (Playwright)
+      - name: Ejecutar E2E con API simulada
         run: npx playwright test
-      - uses: actions/upload-artifact@v4
+        env:
+          CI: 'true'
+      - name: Guardar informe Playwright
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: playwright-report/
-          retention-days: 30
+          if-no-files-found: ignore
+          retention-days: 14
 
   build-pages:
-    if: github.ref == 'refs/heads/main'
-    needs: pruebas
+    name: Preparar GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [unitarias, e2e]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Compilar el proyecto (Vite)
+          cache: npm
+      - name: Compilar frontend para GitHub Pages
         run: |
           npm ci
           npm run build
-      - uses: actions/upload-pages-artifact@v3
+        env:
+          VITE_BASE_PATH: /NutriVida-Frontend/
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+      - name: Guardar sitio para Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist/
 
   deploy:
+    name: Publicar en GitHub Pages
     needs: build-pages
     runs-on: ubuntu-latest
     concurrency:
@@ -62,6 +102,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publicar en GitHub Pages
+      - name: Desplegar sitio
         id: deployment
         uses: actions/deploy-pages@v4
