@@ -1,8 +1,7 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, vi, beforeEach } from 'vitest';
-import { MemoryRouter } from 'react-router';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { MemoryRouter, Routes, Route } from 'react-router';
 
-// Vistas estáticas
 import DashboardAdmin from './DashboardAdmin';
 import AdminLayout from './AdminLayout';
 import CatalogoAdmin from './CatalogoAdmin';
@@ -10,42 +9,41 @@ import CitasAdmin from './CitasAdmin';
 import PerfilAdmin from './PerfilAdmin';
 import ReportesAdmin from './ReportesAdmin';
 import UsuarioAdmin from './UsuarioAdmin';
-
-// Vistas dinámicas
 import EditarCatalogoAdmin from './EditarCatalogoAdmin';
 import EditarUsuarioAdmin from './EditarUsuarioAdmin';
 import MostrarCatalogoAdmin from './MostrarCatalogoAdmin';
 import MostrarUsuarioAdmin from './MostrarUsuarioAdmin';
+import { obtenerUsuario, actualizarUsuario } from '../../services/usuariosService';
 
 const mockedUseNavigate = vi.fn();
-
 vi.mock('react-router', async () => {
   const actual = await vi.importActual('react-router');
-  return {
-    ...actual,
-    useNavigate: () => mockedUseNavigate,
-  };
+  return { ...actual, useNavigate: () => mockedUseNavigate };
 });
-
 vi.mock('../../context/AuthContext', () => ({
   useAuth: () => ({
-    user: { email: 'admin@clinica.cl', rol: 'Administrador' },
-    logout: vi.fn(),
-  }),
+    user: { email: 'admin@clinica.cl', rol: 'admin', roles: ['ROLE_ADMIN'] },
+    accessToken: 'token-admin-prueba',
+    logout: vi.fn()
+  })
 }));
+vi.mock('../../services/usuariosService', async () => {
+  const actual = await vi.importActual('../../services/usuariosService');
+  return { ...actual, obtenerUsuario: vi.fn(), actualizarUsuario: vi.fn() };
+});
 
-describe('Cobertura Exhaustiva de Vistas Administrativas', () => {
-  
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
+const mockUsuario = { id: 1, nombre: 'Paciente Prueba', email: 'paciente@ejemplo.cl', rol: 'PACIENTE' };
 
-  it('renderiza las vistas estáticas y ejecuta AdminLayout', () => {
+beforeEach(() => {
+  vi.clearAllMocks();
+  obtenerUsuario.mockResolvedValue(mockUsuario);
+  actualizarUsuario.mockResolvedValue(mockUsuario);
+});
+
+describe('Cobertura de vistas administrativas', () => {
+  it('renderiza vistas estáticas y permite cerrar sesión en AdminLayout', () => {
     render(<MemoryRouter><AdminLayout /></MemoryRouter>);
-    const btnCerrarSesion = screen.getByText(/Cerrar Sesión/i);
-    fireEvent.click(btnCerrarSesion);
-
-    // Restauramos los renders que borré por accidente
+    fireEvent.click(screen.getByText(/Cerrar Sesión/i));
     render(<MemoryRouter><DashboardAdmin /></MemoryRouter>);
     render(<MemoryRouter><CatalogoAdmin /></MemoryRouter>);
     render(<MemoryRouter><CitasAdmin /></MemoryRouter>);
@@ -54,41 +52,44 @@ describe('Cobertura Exhaustiva de Vistas Administrativas', () => {
     render(<MemoryRouter><UsuarioAdmin /></MemoryRouter>);
   });
 
-  it('ejecuta las vistas dinámicas de Usuario', () => {
-    const mockUsuario = { id: 1, nombre: 'Juan', correo: 'juan@cl.cl', rol: 'Paciente' };
-    
+  it('edita un usuario después de cargarlo desde la API', async () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/editar', state: { usuario: mockUsuario } }]}>
-        <EditarUsuarioAdmin />
+      <MemoryRouter initialEntries={['/admin/usuario/editar/1']}>
+        <Routes><Route path="/admin/usuario/editar/:id" element={<EditarUsuarioAdmin />} /></Routes>
       </MemoryRouter>
     );
-
-    fireEvent.change(screen.getByRole('combobox', { name: /Asignar Nuevo Rol/i }), { target: { value: 'Administrador' } });
-    fireEvent.click(screen.getByRole('button', { name: /Actualizar Rol/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Cancelar/i }));
-
-    // Recuperamos la vista Mostrar
-    render(
-      <MemoryRouter initialEntries={[{ pathname: '/mostrar', state: { usuario: mockUsuario } }]}>
-        <MostrarUsuarioAdmin />
-      </MemoryRouter>
-    );
+    expect(await screen.findByRole('button', { name: /Guardar Cambios/i })).toBeInTheDocument();
+    expect(obtenerUsuario).toHaveBeenCalledWith('1', 'token-admin-prueba');
+    fireEvent.change(document.querySelector('select[name="rol"]'), { target: { value: 'ADMIN' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar Cambios/i }));
+    await waitFor(() => {
+      expect(actualizarUsuario).toHaveBeenCalledWith(
+        '1', expect.objectContaining({ rol: 'ADMIN' }), 'token-admin-prueba'
+      );
+      expect(mockedUseNavigate).toHaveBeenCalledWith('/admin/usuario');
+    });
   });
 
-  it('ejecuta las vistas dinámicas de Catálogo', () => {
-    const mockServicio = { id: 'C01', nombre: 'Plan', descripcion: 'Desc', precio: 1000, imagen: '' };
+  it('muestra los datos de un usuario obtenidos desde la API', async () => {
+    render(
+      <MemoryRouter initialEntries={['/admin/usuario/mostrar/1']}>
+        <Routes><Route path="/admin/usuario/mostrar/:id" element={<MostrarUsuarioAdmin />} /></Routes>
+      </MemoryRouter>
+    );
+    expect(await screen.findByText('Paciente Prueba')).toBeInTheDocument();
+    expect(obtenerUsuario).toHaveBeenCalledWith('1', 'token-admin-prueba');
+  });
 
+  it('ejecuta las vistas dinámicas de catálogo', () => {
+    const mockServicio = { id: 'C01', nombre: 'Plan', descripcion: 'Desc', precio: 1000, imagen: '' };
     render(
       <MemoryRouter initialEntries={[{ pathname: '/editar-cat', state: { servicio: mockServicio } }]}>
         <EditarCatalogoAdmin />
       </MemoryRouter>
     );
-
     fireEvent.change(screen.getByLabelText(/Nombre del Servicio/i), { target: { value: 'Plan Modificado' } });
     fireEvent.click(screen.getByRole('button', { name: /Actualizar Servicio/i }));
     fireEvent.click(screen.getByRole('button', { name: /Cancelar/i }));
-
-    // Recuperamos la vista Mostrar
     render(
       <MemoryRouter initialEntries={[{ pathname: '/mostrar-cat', state: { servicio: mockServicio } }]}>
         <MostrarCatalogoAdmin />

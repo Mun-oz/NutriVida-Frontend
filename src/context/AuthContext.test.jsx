@@ -1,47 +1,47 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from './AuthContext';
 
-// Creamos un componente falso (dummy) solo para poder usar y probar el contexto por dentro
-const ConsumidorContexto = () => {
-  const { user, login, logout } = useAuth();
+function ConsumidorContexto() {
+  const { user, login, logout, accessToken } = useAuth();
+
   return (
     <div>
-      <div data-testid="usuario-actual">{user ? user.correo || user.email : 'invitado'}</div>
-      <button onClick={() => login({ email: 'admin@clinica.cl', rol: 'Administrador' })}>
-        Iniciar Sesión
-      </button>
-      <button onClick={logout}>
-        Cerrar Sesión
-      </button>
+      <span data-testid="usuario-actual">{user?.email || 'invitado'}</span>
+      <span data-testid="token-actual">{accessToken || 'sin token'}</span>
+      <button onClick={() => login({
+        email: 'admin@clinica.cl',
+        roles: ['ROLE_ADMIN'],
+        accessToken: 'access-de-prueba',
+        refreshToken: 'refresh-de-prueba'
+      })}>Iniciar Sesión</button>
+      <button onClick={logout}>Cerrar Sesión</button>
     </div>
   );
-};
+}
 
-describe('Pruebas de AuthContext', () => {
-  
+describe('AuthContext con JWT', () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
   });
 
-  it('provee el estado inicial, permite iniciar sesión y luego cerrarla', async () => {
+  it('permite iniciar sesión con tokens y cerrar sesión', async () => {
     const user = userEvent.setup();
-    render(
-      <AuthProvider>
-        <ConsumidorContexto />
-      </AuthProvider>
-    );
+    render(<AuthProvider><ConsumidorContexto /></AuthProvider>);
 
-    // 1. Verificamos que al principio no hay usuario (estado inicial)
-    expect(screen.getByTestId('usuario-actual').textContent).toBe('invitado');
+    expect(screen.getByTestId('usuario-actual')).toHaveTextContent('invitado');
 
-    // 2. Simulamos hacer click en Login y verificamos que el contexto se actualiza
-    await user.click(screen.getByText('Iniciar Sesión'));
-    expect(screen.getByTestId('usuario-actual').textContent).toBe('admin@clinica.cl');
+    await user.click(screen.getByRole('button', { name: 'Iniciar Sesión' }));
+    await waitFor(() => {
+      expect(screen.getByTestId('usuario-actual')).toHaveTextContent('admin@clinica.cl');
+      expect(screen.getByTestId('token-actual')).toHaveTextContent('access-de-prueba');
+    });
+    expect(sessionStorage.getItem('nutrivida_refresh_token')).toBe('refresh-de-prueba');
 
-    // 3. Simulamos hacer click en Logout y verificamos que se borra el usuario
-    await user.click(screen.getByText('Cerrar Sesión'));
-    expect(screen.getByTestId('usuario-actual').textContent).toBe('invitado');
+    await user.click(screen.getByRole('button', { name: 'Cerrar Sesión' }));
+    expect(screen.getByTestId('usuario-actual')).toHaveTextContent('invitado');
+    expect(sessionStorage.getItem('nutrivida_refresh_token')).toBeNull();
   });
 });

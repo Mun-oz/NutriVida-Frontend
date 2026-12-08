@@ -1,74 +1,65 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import NuevoUsuarioAdmin from './NuevoUsuarioAdmin';
+import { crearUsuario } from '../../services/usuariosService';
 
-// Mock para interceptar la redirección (useNavigate)
 const mockedNavigate = vi.fn();
 vi.mock('react-router', async () => {
   const actual = await vi.importActual('react-router');
-  return {
-    ...actual,
-    useNavigate: () => mockedNavigate,
-  };
+  return { ...actual, useNavigate: () => mockedNavigate };
 });
+vi.mock('../../context/AuthContext', () => ({
+  useAuth: () => ({ accessToken: 'token-admin-prueba' })
+}));
+vi.mock('../../services/usuariosService', () => ({ crearUsuario: vi.fn() }));
 
-describe('NuevoUsuarioAdmin', () => {
-  // Limpiamos el LocalStorage y los mocks antes de cada prueba
-  beforeEach(() => {
-    localStorage.clear();
-    vi.clearAllMocks();
+const renderFormulario = () => render(<MemoryRouter><NuevoUsuarioAdmin /></MemoryRouter>);
+
+// Las etiquetas de este formulario aún no usan htmlFor; aquí consultamos por name.
+const campo = (name) => document.querySelector(`[name="${name}"]`);
+
+beforeEach(() => vi.clearAllMocks());
+
+describe('NuevoUsuarioAdmin con API REST', () => {
+  it('renderiza los campos del formulario', () => {
+    renderFormulario();
+    expect(screen.getByRole('heading', { name: 'Nuevo Usuario' })).toBeInTheDocument();
+    expect(campo('nombre')).toBeInTheDocument();
+    expect(campo('email')).toBeInTheDocument();
+    expect(campo('password')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Crear Usuario' })).toBeInTheDocument();
   });
 
-  it('renderiza correctamente los campos del formulario', () => {
-    render(
-      <MemoryRouter>
-        <NuevoUsuarioAdmin />
-      </MemoryRouter>
-    );
-    
-    expect(screen.getByLabelText(/Nombre Completo/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Correo Electrónico/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Guardar Usuario/i })).toBeInTheDocument();
+  it('actualiza el campo de nombre al escribir', () => {
+    renderFormulario();
+    fireEvent.change(campo('nombre'), { target: { value: 'Paciente Prueba' } });
+    expect(campo('nombre')).toHaveValue('Paciente Prueba');
   });
 
-  it('actualiza los estados internos al escribir en los inputs', () => {
-    render(
-      <MemoryRouter>
-        <NuevoUsuarioAdmin />
-      </MemoryRouter>
-    );
-    
-    const inputNombre = screen.getByLabelText(/Nombre Completo/i);
-    fireEvent.change(inputNombre, { target: { value: 'Pedro Pascal' } });
-    
-    expect(inputNombre.value).toBe('Pedro Pascal');
+  it('valida la contraseña antes de enviar', async () => {
+    renderFormulario();
+    fireEvent.change(campo('nombre'), { target: { value: 'Paciente Prueba' } });
+    fireEvent.change(campo('email'), { target: { value: 'paciente@ejemplo.cl' } });
+    fireEvent.change(campo('password'), { target: { value: '1234' } });
+    fireEvent.submit(document.querySelector('form'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('La contraseña debe tener al menos 8 caracteres.');
+    expect(crearUsuario).not.toHaveBeenCalled();
   });
 
-  it('guarda el usuario en localStorage y redirige al enviar el formulario', () => {
-    render(
-      <MemoryRouter>
-        <NuevoUsuarioAdmin />
-      </MemoryRouter>
-    );
-    
-    // Llenamos el formulario
-    fireEvent.change(screen.getByLabelText(/Nombre Completo/i), { target: { value: 'Pedro Pascal' } });
-    fireEvent.change(screen.getByLabelText(/Correo Electrónico/i), { target: { value: 'pedro@clinica.cl' } });
-    
-    // Enviamos
-    const botonGuardar = screen.getByRole('button', { name: /Guardar Usuario/i });
-    fireEvent.click(botonGuardar);
-
-    // Verificamos persistencia
-    const db = JSON.parse(localStorage.getItem('nutrivida_usuarios_db'));
-    expect(db).toHaveLength(1);
-    expect(db[0].nombre).toBe('Pedro Pascal');
-    expect(db[0].correo).toBe('pedro@clinica.cl');
-
-    // Verificamos redirección y mensaje de éxito
-    expect(mockedNavigate).toHaveBeenCalledWith('/admin/usuario', { 
-      state: { mensaje: 'Usuario creado exitosamente.' } 
+  it('crea un usuario en la API y redirige al listado', async () => {
+    crearUsuario.mockResolvedValue({ id: 5 });
+    renderFormulario();
+    fireEvent.change(campo('nombre'), { target: { value: 'Paciente Prueba' } });
+    fireEvent.change(campo('email'), { target: { value: 'paciente@ejemplo.cl' } });
+    fireEvent.change(campo('password'), { target: { value: 'ClaveSegura123' } });
+    fireEvent.submit(document.querySelector('form'));
+    await waitFor(() => {
+      expect(crearUsuario).toHaveBeenCalledWith(
+        expect.objectContaining({ nombre: 'Paciente Prueba', email: 'paciente@ejemplo.cl', rol: 'PACIENTE' }),
+        'token-admin-prueba'
+      );
+      expect(mockedNavigate).toHaveBeenCalledWith('/admin/usuario');
     });
   });
 });
