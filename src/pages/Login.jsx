@@ -63,7 +63,7 @@ export default function Login() {
               {/* Mitad Izquierda: Imagen decorativa (Se oculta en celulares) */}
               <div className="col-md-6 d-none d-md-block bg-light">
                 <img 
-                  src="/assets/img/Logo_NutriVida.png" 
+                  src={`${import.meta.env.BASE_URL}assets/img/Logo_NutriVida.png`} 
                   alt="Login NutriVida" 
                   className="img-fluid w-100 h-100" 
                   style={{ objectFit: 'cover', minHeight: '500px' }} 
@@ -82,6 +82,8 @@ export default function Login() {
                     <label htmlFor="emailLogin" className="fw-bold mb-1">Correo Electrónico</label>
                     <input 
                       id="emailLogin"
+                      name="email"
+                      autoComplete="username"
                       type="email" 
                       className="form-control p-2"
                       value={email} 
@@ -99,6 +101,8 @@ export default function Login() {
                     <label htmlFor="passwordLogin" className="fw-bold mb-1">Contraseña</label>
                     <input 
                       id="passwordLogin"
+                      name="password"
+                      autoComplete="current-password"
                       type="password" 
                       className="form-control p-2"
                       value={password} 

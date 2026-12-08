@@ -73,8 +73,8 @@ const handleSubmit = async (e) => {
           <form onSubmit={handleSubmit}>
 
             <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', color: 'var(--text-color)' }}>ID del Servicio:</label>
-              <input type="text" value={formData.id} disabled style={{ width: '100%', padding: '0.8rem', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '1rem', background: '#f0f0f0', color: '#666' }} />
+              <label htmlFor="editarServicioId" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', color: 'var(--text-color)' }}>ID del Servicio:</label>
+              <input id="editarServicioId" type="text" value={formData.id} disabled style={{ width: '100%', padding: '0.8rem', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '1rem', background: '#f0f0f0', color: '#666' }} />
             </div>
 
             <div className="form-group" style={{ marginBottom: '1.5rem' }}>

@@ -97,9 +97,11 @@ export default function NuevoUsuarioAdmin() {
         <form onSubmit={handleSubmit}>
           <div className="row g-3">
             <div className="col-md-6">
-              <label className="form-label fw-bold small mb-1">Nombre Completo *</label>
+              <label htmlFor="nuevoUsuarioNombre" className="form-label fw-bold small mb-1">Nombre Completo *</label>
               <input
                 type="text"
+                id="nuevoUsuarioNombre"
+                autoComplete="name"
                 name="nombre"
                 className="form-control form-control-sm"
                 maxLength={150}
@@ -110,9 +112,11 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-6">
-              <label className="form-label fw-bold small mb-1">Correo Electrónico *</label>
+              <label htmlFor="nuevoUsuarioEmail" className="form-label fw-bold small mb-1">Correo Electrónico *</label>
               <input
                 type="email"
+                id="nuevoUsuarioEmail"
+                autoComplete="email"
                 name="email"
                 className="form-control form-control-sm"
                 required
@@ -122,9 +126,11 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-4">
-              <label className="form-label fw-bold small mb-1">Contraseña (mín. 8 caracteres) *</label>
+              <label htmlFor="nuevoUsuarioPassword" className="form-label fw-bold small mb-1">Contraseña (mín. 8 caracteres) *</label>
               <input
                 type="password"
+                id="nuevoUsuarioPassword"
+                autoComplete="new-password"
                 name="password"
                 className="form-control form-control-sm"
                 minLength={8}
@@ -136,8 +142,9 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-4">
-              <label className="form-label fw-bold small mb-1">Rol *</label>
+              <label htmlFor="nuevoUsuarioRol" className="form-label fw-bold small mb-1">Rol *</label>
               <select
+                id="nuevoUsuarioRol"
                 name="rol"
                 className="form-select form-select-sm"
                 required
@@ -151,9 +158,11 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-4">
-              <label className="form-label fw-bold small mb-1">RUN</label>
+              <label htmlFor="nuevoUsuarioRun" className="form-label fw-bold small mb-1">RUN</label>
               <input
                 type="text"
+                id="nuevoUsuarioRun"
+                autoComplete="off"
                 name="run"
                 className="form-control form-control-sm"
                 placeholder="12345678-9"
@@ -164,9 +173,11 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-4">
-              <label className="form-label fw-bold small mb-1">Región</label>
+              <label htmlFor="nuevoUsuarioRegion" className="form-label fw-bold small mb-1">Región</label>
               <input
                 type="text"
+                id="nuevoUsuarioRegion"
+                autoComplete="address-level1"
                 name="region"
                 className="form-control form-control-sm"
                 maxLength={100}
@@ -176,9 +187,11 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-4">
-              <label className="form-label fw-bold small mb-1">Comuna</label>
+              <label htmlFor="nuevoUsuarioComuna" className="form-label fw-bold small mb-1">Comuna</label>
               <input
                 type="text"
+                id="nuevoUsuarioComuna"
+                autoComplete="address-level2"
                 name="comuna"
                 className="form-control form-control-sm"
                 maxLength={100}
@@ -188,9 +201,11 @@ export default function NuevoUsuarioAdmin() {
             </div>
 
             <div className="col-md-4">
-              <label className="form-label fw-bold small mb-1">Dirección</label>
+              <label htmlFor="nuevoUsuarioDireccion" className="form-label fw-bold small mb-1">Dirección</label>
               <input
                 type="text"
+                id="nuevoUsuarioDireccion"
+                autoComplete="street-address"
                 name="direccion"
                 className="form-control form-control-sm"
                 maxLength={200}

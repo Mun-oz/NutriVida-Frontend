@@ -23,3 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Archivos locales y resultados de pruebas
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 export default function Contacto() {
   const navigate = useNavigate();
   
-  // ¡Faltaba declarar esta variable para que el formulario funcione!
+  const [error, setError] = useState('');
   const [mensaje, setMensaje] = useState({
     nombre: '',
     telefono: '',
@@ -14,10 +14,37 @@ export default function Contacto() {
   });
 
   const handleSubmit = (e) => {
-      e.preventDefault();
-      // Le avisamos a la página de gracias que venimos desde el formulario de contacto
-      navigate('/gracias', { state: { tipo: 'contacto' } });
-    };
+    e.preventDefault();
+
+    const nombre = mensaje.nombre.trim();
+    const telefono = mensaje.telefono.replace(/\D/g, '');
+    const email = mensaje.email.trim();
+    const texto = mensaje.texto.trim();
+
+    if (!nombre || !telefono || !email || !mensaje.asunto || !texto) {
+      setError('Completa todos los campos obligatorios.');
+      return;
+    }
+
+    if (telefono.length < 8 || telefono.length > 12) {
+      setError('Ingresa un número de teléfono válido.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Ingresa un correo electrónico válido.');
+      return;
+    }
+
+    if (texto.length < 10) {
+      setError('El comentario debe tener al menos 10 caracteres.');
+      return;
+    }
+
+    setError('');
+    // Formulario demostrativo: aún no existe un endpoint para enviar mensajes.
+    navigate('/gracias', { state: { tipo: 'contacto' } });
+  };
 
   return (
     <main className="container my-5 d-block">
@@ -40,7 +67,8 @@ export default function Contacto() {
               style={{ border: 0, display: 'block' }} 
               allowFullScreen="" 
               loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade">
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Mapa de ubicación de NutriVida">
             </iframe>
           </section>
 
@@ -61,28 +89,33 @@ export default function Contacto() {
           </div>
         </div>
 
-        {/* Columna Derecha: Formulario Enriquecido */}
+        {/* Columna Derecha: Formulario */}
         <div className="col-12 col-md-6">
           <section className="card shadow-sm border-0 h-100 w-100">
             <div className="card-body p-4 d-flex flex-column justify-content-center">
               <h4 className="text-center text-success mb-4 fw-bold">Envíanos un Mensaje</h4>
+              <p className="text-muted small">
+                Formulario de demostración: valida los datos, pero no envía mensajes
+                a la clínica. Para contactar, utiliza los datos indicados en la página.
+              </p>
+              {error && <div className="alert alert-danger" role="alert">{error}</div>}
               <form onSubmit={handleSubmit} noValidate>
                 
                 <div className="row">
                   <div className="col-md-6 form-group mb-3">
                     <label htmlFor="contactoNombre" className="fw-bold mb-1">Nombre Completo:</label>
-                    <input id="contactoNombre" type="text" className="form-control" placeholder="Ej. Juan Pérez" value={mensaje.nombre} onChange={e => setMensaje({...mensaje, nombre: e.target.value})} required />
+                    <input id="contactoNombre" autoComplete="name" type="text" className="form-control" placeholder="Ej. Juan Pérez" value={mensaje.nombre} onChange={e => setMensaje({...mensaje, nombre: e.target.value})} required />
                   </div>
                   <div className="col-md-6 form-group mb-3">
                     <label htmlFor="contactoTelefono" className="fw-bold mb-1">Teléfono:</label>
-                    <input id="contactoTelefono" type="tel" className="form-control" placeholder="+56 9..." value={mensaje.telefono} onChange={e => setMensaje({...mensaje, telefono: e.target.value})} required />
+                    <input id="contactoTelefono" autoComplete="tel" type="tel" className="form-control" placeholder="+56 9..." value={mensaje.telefono} onChange={e => setMensaje({...mensaje, telefono: e.target.value})} required />
                   </div>
                 </div>
 
                 <div className="row">
                   <div className="col-md-6 form-group mb-3">
                     <label htmlFor="contactoEmail" className="fw-bold mb-1">Correo Electrónico:</label>
-                    <input id="contactoEmail" type="email" className="form-control" placeholder="correo@ejemplo.com" value={mensaje.email} onChange={e => setMensaje({...mensaje, email: e.target.value})} required />
+                    <input id="contactoEmail" autoComplete="email" type="email" className="form-control" placeholder="correo@ejemplo.com" value={mensaje.email} onChange={e => setMensaje({...mensaje, email: e.target.value})} required />
                   </div>
                   <div className="col-md-6 form-group mb-3">
                     <label htmlFor="contactoAsunto" className="fw-bold mb-1">Asunto:</label>

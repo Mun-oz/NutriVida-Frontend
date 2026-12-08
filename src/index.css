@@ -967,3 +967,66 @@ nav a.active {
 .btn-save:hover {
     background-color: var(--primary-hover);
 }
+
+
+/* VIDEO DE PRESENTACIÓN - NOSOTROS */
+
+.about-video {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.about-video h3 {
+  color: #2e7d32;
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.about-video p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+/* Contenedor del video */
+.about-video-frame {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Reproductor */
+.about-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+  .about-video {
+    padding: 1rem 0.5rem;
+  }
+
+  .about-video h3 {
+    font-size: 1.3rem;
+  }
+
+  .about-video p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-video-frame {
+    border-radius: 8px;
+  }
+}

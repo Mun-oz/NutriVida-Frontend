@@ -258,8 +258,8 @@ export default function CitasAdmin() {
           <form onSubmit={handleSubmit}>
             <div className="row g-2">
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Nombre Paciente:</label>
-                <input
+                <label htmlFor="citaNombrePaciente" className="form-label fw-bold small mb-1">Nombre Paciente:</label>
+                <input id="citaNombrePaciente" autoComplete="name"
                   type="text"
                   className="form-control form-control-sm"
                   maxLength={150}
@@ -270,8 +270,8 @@ export default function CitasAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">RUT Paciente:</label>
-                <input
+                <label htmlFor="citaRutPaciente" className="form-label fw-bold small mb-1">RUT Paciente:</label>
+                <input id="citaRutPaciente" autoComplete="off"
                   type="text"
                   className="form-control form-control-sm"
                   placeholder="12345678-9"
@@ -283,8 +283,8 @@ export default function CitasAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Correo Paciente:</label>
-                <input
+                <label htmlFor="citaCorreoPaciente" className="form-label fw-bold small mb-1">Correo Paciente:</label>
+                <input id="citaCorreoPaciente" autoComplete="email"
                   type="email"
                   className="form-control form-control-sm"
                   required
@@ -294,8 +294,8 @@ export default function CitasAdmin() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label fw-bold small mb-1">Servicio:</label>
-                <select
+                <label htmlFor="citaServicio" className="form-label fw-bold small mb-1">Servicio:</label>
+                <select id="citaServicio"
                   className="form-select form-select-sm"
                   required
                   value={formData.servicioId}
@@ -311,8 +311,8 @@ export default function CitasAdmin() {
               </div>
 
               <div className="col-md-3">
-                <label className="form-label fw-bold small mb-1">Modalidad:</label>
-                <select
+                <label htmlFor="citaModalidad" className="form-label fw-bold small mb-1">Modalidad:</label>
+                <select id="citaModalidad"
                   className="form-select form-select-sm"
                   required
                   value={formData.modalidad}
@@ -324,8 +324,8 @@ export default function CitasAdmin() {
               </div>
 
               <div className="col-md-3">
-                <label className="form-label fw-bold small mb-1">Fecha:</label>
-                <input
+                <label htmlFor="citaFecha" className="form-label fw-bold small mb-1">Fecha:</label>
+                <input id="citaFecha"
                   type="date"
                   className="form-control form-control-sm"
                   min={hoy}
@@ -336,8 +336,8 @@ export default function CitasAdmin() {
               </div>
 
               <div className="col-md-2">
-                <label className="form-label fw-bold small mb-1">Hora:</label>
-                <input
+                <label htmlFor="citaHora" className="form-label fw-bold small mb-1">Hora:</label>
+                <input id="citaHora"
                   type="time"
                   min="09:00"
                   max="17:59"

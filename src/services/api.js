@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL;
+// En local se utiliza Spring Boot en el puerto 8080.
+// Al publicar, configurar VITE_API_URL con la URL HTTPS del backend.
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '');
 
 export async function apiRequest(ruta, opciones = {}) {
   const { token, headers, ...config } = opciones;

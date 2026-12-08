@@ -3,9 +3,12 @@ export default function ReportesAdmin() {
     <>
       <header className="content-header">
         <h2>Reportes y Estadísticas</h2>
-        <p style={{ color: '#666', margin: 0 }}>Rendimiento mensual de la clínica</p>
+        <p style={{ color: '#666', margin: 0 }}>Ejemplo visual de un reporte mensual</p>
       </header>
       
+      <p role="note" className="alert alert-warning">
+        Datos ilustrativos. Estas estadísticas no se calculan a partir de MySQL.
+      </p>
       <div className="content-panel top-panel">
         
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2rem' }}>

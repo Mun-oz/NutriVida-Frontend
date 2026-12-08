@@ -14,13 +14,13 @@ export default function Gracias() {
         </div>
         
         <h1 className="fw-bold text-success mb-3">
-          {tipoAccion === 'contacto' ? '¡Mensaje Enviado!' : '¡Reserva Confirmada!'}
+          {tipoAccion === 'contacto' ? '¡Consulta revisada!' : '¡Solicitud de cita registrada!'}
         </h1>
         
         <p className="text-muted fs-5 mb-4">
           {tipoAccion === 'contacto' 
-            ? 'Hemos recibido tu mensaje correctamente. Nuestro equipo lo revisará y se pondrá en contacto contigo a la brevedad.'
-            : 'Hemos agendado tu atención con éxito. En los próximos minutos recibirás un correo electrónico con el comprobante, el enlace de pago y las instrucciones para tu cita.'}
+            ? 'Los datos del formulario fueron validados en esta demostración. No se envió un mensaje ni se guardó en el servidor.'
+            : 'Tu solicitud fue registrada correctamente. Puedes consultar el estado de tu cita con la clínica. No se envían comprobantes ni enlaces de pago desde esta pantalla.'}
         </p>
         
         <div>

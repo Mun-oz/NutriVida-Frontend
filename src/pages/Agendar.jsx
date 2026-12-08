@@ -177,6 +177,7 @@ export default function Agendar() {
                     <label htmlFor="agendarNombre" className="fw-bold mb-1 small text-muted">Nombre Completo:</label>
                     <input
                       id="agendarNombre"
+                      autoComplete="name"
                       name="nombre"
                       type="text"
                       className="form-control bg-light"
@@ -191,6 +192,7 @@ export default function Agendar() {
                     <label htmlFor="agendarRut" className="fw-bold mb-1 small text-muted">RUT:</label>
                     <input
                       id="agendarRut"
+                      autoComplete="off"
                       name="rut"
                       type="text"
                       className="form-control bg-light"
@@ -208,6 +210,7 @@ export default function Agendar() {
                     <label htmlFor="agendarEmail" className="fw-bold mb-1 small text-muted">Correo Electrónico:</label>
                     <input
                       id="agendarEmail"
+                      autoComplete="email"
                       name="email"
                       type="email"
                       className="form-control bg-light"

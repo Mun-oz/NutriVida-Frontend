@@ -1,26 +1,29 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const baseURL = 'http://127.0.0.1:4173';
+
 export default defineConfig({
   testDir: './e2e',
+  timeout: 30_000,
+  expect: { timeout: 10_000 },
   fullyParallel: true,
-  reporter: 'html',
+  retries: process.env.CI ? 1 : 0,
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL,
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
-    url: 'http://localhost:4173',
+    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    // Solo para E2E: las solicitudes a la API se interceptan en Playwright.
+    env: { VITE_API_URL: baseURL },
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: {
-        channel: 'msedge', 
-        baseURL: 'http://localhost:4173',
-        trace: 'on-first-retry',
-      },
-    }
-  ],
+  projects: [{
+    name: 'chromium',
+    use: { ...devices['Desktop Chrome'] },
+  }],
 });

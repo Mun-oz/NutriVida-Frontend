@@ -12,9 +12,14 @@ export default function DashboardAdmin() {
       
       <header className="content-header" style={{ display: 'block', borderBottom: 'none', paddingBottom: 0, paddingLeft: 0 }}>
         <h2 style={{ marginBottom: '0.5rem', fontWeight: '800', color: '#2c3e50' }}>¡Hola, {adminName}! 👋</h2>
-        <p style={{ color: '#7f8c8d', fontSize: '1rem', margin: 0 }}>Resumen general de actividad de la clínica</p>
+        <p style={{ color: '#7f8c8d', fontSize: '1rem', margin: 0 }}>Resumen demostrativo de actividad de la clínica</p>
       </header>
       
+      <p role="note" className="alert alert-warning mt-3">
+        Datos de ejemplo: estas cifras y las próximas citas no están conectadas a MySQL.
+        Para consultar registros reales, entra a Gestión de Citas o Pacientes y Staff.
+      </p>
+
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginTop: '2rem', marginBottom: '2.5rem' }}>
         
         {/* Tarjeta Pacientes */}
