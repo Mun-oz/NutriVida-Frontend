@@ -3,7 +3,9 @@ import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/', 
+  // En GitHub Pages se publica dentro de /NutriVida-Frontend/.
+  // En desarrollo local y S3 sigue usando /.
+  base: process.env.VITE_BASE_PATH || '/', 
   
   plugins: [
     react(),

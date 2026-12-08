@@ -25,7 +25,6 @@ import CitasAdmin from './pages/admin/CitasAdmin'
 import ReportesAdmin from './pages/admin/ReportesAdmin'
 import PerfilAdmin from './pages/admin/PerfilAdmin'
 
-// 1. Importamos a nuestro guardia de seguridad
 import RequireAuth from './cors/RequireAuth'
 
 function App() {
@@ -42,11 +41,10 @@ function App() {
           <Route path="blog-detalle-1" element={<BlogDetalle1 />} />
           <Route path="blog-detalle-2" element={<BlogDetalle2 />} />
         <Route path="agendar" element={<Agendar />} />
-          <Route path="agendar" element={<Agendar />} />
-          <Route path="gracias" element={<Gracias />} /> {/* <-- NUEVA RUTA */}
+        <Route path="gracias" element={<Gracias />} />
       </Route>
       
-      {/* 2. Envolvemos el AdminLayout con RequireAuth pidiendo rol de admin */}
+      {/* Envolvemos el AdminLayout con RequireAuth pidiendo rol de admin */}
       <Route path="admin" element={
         <RequireAuth requireAdmin={true}>
           <AdminLayout />
